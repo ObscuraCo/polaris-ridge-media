@@ -17,7 +17,7 @@
 .pricing-card{position:relative}.pricing-card.featured{border-color:var(--ink);background:#1b1e18}.pricing-card .badge{position:absolute;top:-.8rem;left:2rem;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:#111311;background:#fafbf9;padding:.35rem .7rem}.price-figure{font-family:var(--serif);font-size:2.1rem;margin:.2rem 0 0;line-height:1.1}.price-figure span{font-size:.8125rem;font-family:var(--sans);color:#9aa192;display:block;margin-top:.2rem}.price-figure-alt{font-size:1.4rem;color:#9aa192}.pricing-subhead{font-family:var(--serif);font-size:1.85rem;font-weight:400;margin:4rem 0 1.25rem;padding-top:3rem;border-top:1px solid var(--rule)}.pricing-subhead-first{margin-top:3rem;padding-top:0;border-top:none}.pricing-note{color:#c3c9bd;font-size:.9375rem;max-width:42rem;margin-top:1.5rem}.addon-list{display:grid;gap:0;margin:0}.addon-list>div{display:grid;grid-template-columns:16rem 1fr;gap:1.5rem;padding:1.1rem 0;border-top:1px solid var(--rule)}.addon-list>div:last-child{border-bottom:1px solid var(--rule)}.addon-list dt{font-weight:500;color:var(--ink)}.addon-list dd{margin:0;color:#c3c9bd}@media(max-width:1000px){.pricing-subhead{margin-top:3rem;padding-top:2.5rem}.addon-list>div{grid-template-columns:1fr;gap:.3rem}}
 .page-head{padding:7.5rem 0 3.5rem}.page-head .eyebrow{color:#9aa192;margin-bottom:1.5rem}.page-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,5vw,5rem);letter-spacing:-.03em;line-height:1.03;margin-bottom:1.5rem}.page-head h1 em{color:#9aa192}.page-head p{color:#c3c9bd;max-width:40rem;font-size:1.0625rem;line-height:1.7}.page-head p a{border-bottom:1px solid #b6c49e}.page-head p a:hover{color:#c3d4a8}.faq-section{padding-bottom:6.5rem}.faq-item{padding:2.4rem 0;border-top:1px solid var(--rule)}.faq-item:last-child{border-bottom:1px solid var(--rule)}.faq-item h3{font-family:var(--serif);font-size:1.65rem;font-weight:400;margin-bottom:.9rem;letter-spacing:-.02em}.faq-item p{color:#c3c9bd;max-width:46rem;line-height:1.75}.faq-item p+p{margin-top:1rem}.booking-box{border:1px solid var(--rule);padding:3rem;margin:5rem 0 0}.booking-box h3{font-family:var(--serif);font-size:1.85rem;font-weight:400;margin-bottom:1.6rem;letter-spacing:-.02em}.booking-box ul{list-style:none;margin:0 0 1.6rem;padding:0;display:flex;flex-direction:column;gap:.95rem;color:#c3c9bd;font-size:.9375rem;max-width:42rem}.booking-box ul strong{color:var(--ink);font-weight:500}.booking-box .faq-link{display:inline-block;font-size:.9375rem;border-bottom:1px solid #b6c49e}.booking-box .faq-link:hover{color:#c3d4a8}@media(max-width:1000px){.page-head{padding:5.5rem 0 2.5rem}.booking-box{padding:2.25rem 1.75rem;margin-top:3.5rem}}
 .header-right{display:flex;align-items:center;gap:2.25rem}
-.nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:36px;height:36px;padding:0;border:none;background:none;cursor:pointer;flex-shrink:0}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;border:none;background:none;cursor:pointer;flex-shrink:0}
 .nav-toggle span{display:block;width:22px;height:2px;background:#fff;transition:transform .2s ease,opacity .15s ease}
 @media(max-width:1000px){.nav-toggle{display:flex}.header-right{gap:1.1rem}.header nav{position:absolute;top:100%;left:0;right:0;margin:0;background:#111311;flex-direction:column;align-items:stretch;gap:0;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .25s ease,opacity .2s ease;border-bottom:1px solid #343734;z-index:20}.header nav>a{padding:1.1rem 2rem;border-top:1px solid #343734;font-size:.9375rem}.header.nav-open nav{max-height:22rem;opacity:1;visibility:visible}.header.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}.header.nav-open .nav-toggle span:nth-child(2){opacity:0}.header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}}
 .investment-cta{padding:1rem 0 6.5rem}
@@ -244,3 +244,32 @@ body.biz-page{padding-bottom:4.5rem}
 .biz-industries .eyebrow{color:#9aa192;margin-bottom:1.25rem}
 @media(min-width:701px){.exp-details{border-top:none;padding-top:0}.exp-details summary{display:none}}
 .pricing-card.tier .price-figure span{display:inline!important}
+
+/* ===== Final pass ===== */
+.biz-quick{display:flex;flex-wrap:wrap;gap:.6rem;padding:0 0 1.5rem}
+.biz-quick a{font-size:.875rem;color:#e3e7df;border:1px solid #343734;border-radius:999px;padding:.6rem 1.05rem;min-height:44px;display:inline-flex;align-items:center}
+.biz-quick a:hover,.biz-quick a:focus-visible{border-color:#c3d4a8;color:#c3d4a8}
+.biz-quick a:focus-visible{outline:2px solid #c3d4a8;outline-offset:2px}
+.field-error{display:block;min-height:0;color:#f0b8a8;font-size:.875rem;margin-top:.35rem}
+.field-error:empty{display:none}
+.form-field input[aria-invalid="true"]{border-color:#f0b8a8}
+.scope-note{margin-top:2.5rem;border:1px solid #c3d4a8;background:#1b1e18;padding:1.75rem 2rem;max-width:56rem}
+.scope-note h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin-bottom:.6rem}
+.scope-note p{color:#e3e7df;line-height:1.7}
+.check{min-height:44px}
+.tablist button{min-height:44px}
+.faq-acc summary,.card-details summary,.exp-details summary{min-height:44px}
+.header.nav-open ~ .sticky-call{display:none}
+@media(max-width:700px){
+.biz-quick{position:sticky;top:0;z-index:15;flex-wrap:nowrap;overflow-x:auto;background:#111311;margin:0;padding:.25rem 1.5rem 1rem;border-bottom:1px solid #2a2e27;width:auto;max-width:none}
+.biz-quick a{flex:none;margin-top:.75rem;white-space:nowrap}
+.scope-note{padding:1.4rem 1.25rem;margin-top:1.75rem}
+.card-details summary{display:flex;align-items:center}
+}
+@media(min-width:701px) and (max-width:1000px){.biz-quick{padding-bottom:1rem}}
+body:has(.header.nav-open) .sticky-call{display:none}
+@media(max-width:1000px){.nav-contact{white-space:nowrap}.header-right{gap:.5rem}.nav-toggle{margin-right:-.6rem}}
+.card-details summary{justify-content:space-between}
+.card-details summary::after,.exp-details summary::after{content:'+'!important;font-size:1.25rem;line-height:1}
+.card-details[open] summary::after,.exp-details[open] summary::after{content:'–'!important}
+@media(max-width:700px){.sticky-call.is-hidden{visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s linear .25s}}

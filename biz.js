@@ -34,12 +34,40 @@
   sync();
   if(mq.addEventListener) mq.addEventListener('change', sync); else if(mq.addListener) mq.addListener(sync);
 
-  // Sticky mobile button: hide while the form is on screen
+  // Sticky mobile button: hidden while the hero request button or the form is on screen,
+  // and while it would sit on top of any other button.
   var sticky = document.querySelector('[data-sticky]');
-  var form = document.getElementById('consultation');
-  if(sticky && form && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      sticky.classList.toggle('is-hidden', entries[0].isIntersecting);
-    }, {threshold: 0.05}).observe(form);
+  if(sticky){
+    var heroBtn = document.querySelector('.biz-hero .button-light');
+    var formSec = document.getElementById('consultation');
+    var ticking = false;
+    function overlaps(a, b, pad){
+      return a.top < b.bottom + pad && a.bottom > b.top - pad && a.left < b.right && a.right > b.left;
+    }
+    function inView(el){
+      var r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    }
+    function update(){
+      ticking = false;
+      var hide = false;
+      if(!window.matchMedia('(max-width:700px)').matches){ sticky.classList.add('is-hidden'); return; }
+      if(heroBtn && heroBtn.getBoundingClientRect().bottom > 0) hide = true; // not shown until the hero request button has scrolled past
+      if(formSec && inView(formSec)) hide = true;
+      if(!hide){
+        var s = sticky.getBoundingClientRect();
+        var others = document.querySelectorAll('main a.button, main button, main summary');
+        for(var i = 0; i < others.length; i++){
+          var r = others[i].getBoundingClientRect();
+          if(r.width && overlaps(s, r, 10) && others[i].closest('.tablist') === null){ hide = true; break; }
+        }
+      }
+      sticky.classList.toggle('is-hidden', hide);
+    }
+    function req(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', req);
+    document.addEventListener('toggle', req, true);
+    update();
   }
 })();
