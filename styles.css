@@ -299,3 +299,13 @@ html{scroll-padding-top:80px}
 body.biz-page{padding-bottom:calc(5.75rem + env(safe-area-inset-bottom))}
 body:has(.header.nav-open) .sticky-wrap{display:none}
 }
+
+.legal{padding-bottom:5rem}.legal>*{max-width:46rem}
+.legal h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:2.5rem 0 .75rem;letter-spacing:-.01em}
+.legal p,.legal li{color:var(--muted);line-height:1.75;font-size:1.02rem}
+.legal li{margin:.5rem 0}.legal ul{padding-left:1.25rem}.legal strong{color:var(--ink);font-weight:600}
+.legal a{color:#c3d4a8;text-decoration:underline;text-underline-offset:3px}
+.form-privacy{margin:1rem 0 0;font-size:.85rem;color:var(--muted)}
+.form-privacy a{color:#c3d4a8;text-decoration:underline;text-underline-offset:3px}
+.footer-links{flex-wrap:wrap;row-gap:.75rem}
+@media(max-width:600px){.footer-links{gap:.75rem 1.1rem}}

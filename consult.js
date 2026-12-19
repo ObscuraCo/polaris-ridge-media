@@ -45,7 +45,7 @@
       return;
     }
     // Spam protection: hidden honeypot. Bots that fill it get a normal-looking success and nothing is sent.
-    if(form.elements.botcheck && form.elements.botcheck.checked){ showSuccess(); return; }
+    if(form.elements.botcheck && form.elements.botcheck.checked){ showSuccess(null, true); return; }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
@@ -64,7 +64,7 @@
       body: JSON.stringify(payload)
     })
       .then(function(res){ return res.json(); })
-      .then(function(data){ if(data.success){ showSuccess(); } else { throw new Error(data.message || 'failed'); } })
+      .then(function(data){ if(data.success){ showSuccess(payload.services_interested); } else { throw new Error(data.message || 'failed'); } })
       .catch(function(){
         statusEl.textContent = "That didn't go through. Please try again, or email contact@polarisridgemedia.com.";
         statusEl.className = 'form-status form-status-error';
@@ -74,8 +74,8 @@
       });
   });
 
-  function showSuccess(){
-    if(window.prTrack) window.prTrack('generate_lead', {form: 'business_consultation'});
+  function showSuccess(svc, silent){
+    if(!silent && window.prTrack) window.prTrack('generate_lead', {form_type: 'consulting', services: svc || 'Not specified', services_count: svc ? String(svc.split(', ').length) : '0'});
     form.hidden = true;
     document.getElementById('consult-intro').hidden = true;
     statusEl.textContent = "Thank you. Your request has been sent. I'll reply by email to set up your free 20-minute discovery call. If you don't hear from me soon, write to contact@polarisridgemedia.com.";

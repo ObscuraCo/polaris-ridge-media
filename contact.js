@@ -37,7 +37,7 @@
       .then(function(res){ return res.json(); })
       .then(function(data){
         if(data.success){
-          if(window.prTrack) window.prTrack('generate_lead', {form: 'photography_contact'});
+          if(window.prTrack) window.prTrack('generate_lead', {form_type: 'photography', service: payload.service || 'Not specified'});
           form.hidden = true;
           var introEl = document.getElementById('contact-intro');
           if(introEl) introEl.hidden = true;
