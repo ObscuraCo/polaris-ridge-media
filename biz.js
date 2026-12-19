@@ -34,40 +34,77 @@
   sync();
   if(mq.addEventListener) mq.addEventListener('change', sync); else if(mq.addListener) mq.addListener(sync);
 
-  // Sticky mobile button: hidden while the hero request button or the form is on screen,
-  // and while it would sit on top of any other button.
+  // Sticky mobile button
+  // Shown only on phones, and hidden whenever: any primary free-consultation button is on screen,
+  // the inquiry form is on screen, or it would sit on top of another button.
   var sticky = document.querySelector('[data-sticky]');
+  var wrap = sticky && sticky.parentNode;
   if(sticky){
-    var heroBtn = document.querySelector('.biz-hero .button-light');
     var formSec = document.getElementById('consultation');
     var ticking = false;
-    function overlaps(a, b, pad){
-      return a.top < b.bottom + pad && a.bottom > b.top - pad && a.left < b.right && a.right > b.left;
-    }
-    function inView(el){
-      var r = el.getBoundingClientRect();
-      return r.bottom > 0 && r.top < window.innerHeight;
-    }
+    function rectOf(el){ return el.getBoundingClientRect(); }
+    function inView(el){ var r = rectOf(el); return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight; }
     function update(){
       ticking = false;
-      var hide = false;
-      if(!window.matchMedia('(max-width:700px)').matches){ sticky.classList.add('is-hidden'); return; }
-      if(heroBtn && heroBtn.getBoundingClientRect().bottom > 0) hide = true; // not shown until the hero request button has scrolled past
-      if(formSec && inView(formSec)) hide = true;
+      var hide = !window.matchMedia('(max-width:700px)').matches;
+      var hb = document.querySelector('.biz-hero [data-primary]');
+      if(hb && rectOf(hb).bottom > 0) hide = true; // not shown until the hero button has scrolled past
       if(!hide){
-        var s = sticky.getBoundingClientRect();
-        var others = document.querySelectorAll('main a.button, main button, main summary');
-        for(var i = 0; i < others.length; i++){
-          var r = others[i].getBoundingClientRect();
-          if(r.width && overlaps(s, r, 10) && others[i].closest('.tablist') === null){ hide = true; break; }
+        var prim = document.querySelectorAll('[data-primary]');
+        for(var i = 0; i < prim.length; i++){ if(inView(prim[i])){ hide = true; break; } }
+      }
+      if(!hide && formSec && inView(formSec)) hide = true;
+      if(!hide){
+        var s = rectOf(wrap);
+        var others = document.querySelectorAll('main a.button, main button[type="submit"], main .tablist button');
+        for(var k = 0; k < others.length; k++){
+          var r = rectOf(others[k]);
+          if(r.width && r.top < s.bottom && r.bottom > s.top){ hide = true; break; }
         }
       }
       sticky.classList.toggle('is-hidden', hide);
+      wrap.classList.toggle('is-hidden', hide);
     }
     function req(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', req, {passive:true});
     window.addEventListener('resize', req);
+    window.addEventListener('orientationchange', req);
     document.addEventListener('toggle', req, true);
     update();
+  }
+
+  // Section navigation chips: scroll hints, current section highlight
+  var quick = document.getElementById('biz-quick');
+  if(quick){
+    var track = quick.querySelector('.biz-quick-track');
+    var chips = Array.prototype.slice.call(track.querySelectorAll('a'));
+    function edges(){
+      quick.classList.toggle('can-left', track.scrollLeft > 4);
+      quick.classList.toggle('can-right', track.scrollLeft + track.clientWidth < track.scrollWidth - 4);
+    }
+    track.addEventListener('scroll', edges, {passive:true});
+    window.addEventListener('resize', edges);
+    edges();
+    var targets = chips.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    var curTick = false;
+    function current(){
+      curTick = false;
+      var idx = -1, line = (window.matchMedia('(max-width:700px)').matches ? 110 : 40);
+      targets.forEach(function(t, i){ if(t && t.getBoundingClientRect().top <= line) idx = i; });
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = chips.length - 1;
+      chips.forEach(function(c, i){
+        if(i === idx){
+          if(c.getAttribute('aria-current') !== 'true'){
+            c.setAttribute('aria-current', 'true');
+            if(window.matchMedia('(max-width:700px)').matches){
+              var want = c.offsetLeft - 24;
+              if(c.offsetLeft < track.scrollLeft + 8 || c.offsetLeft + c.offsetWidth > track.scrollLeft + track.clientWidth - 8) track.scrollTo({left: want, behavior: 'smooth'});
+            }
+          }
+        } else c.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', function(){ if(!curTick){ curTick = true; requestAnimationFrame(current); } }, {passive:true});
+    current();
   }
 })();
