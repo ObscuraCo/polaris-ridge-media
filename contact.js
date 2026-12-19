@@ -18,6 +18,7 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(!form.reportValidity()) return; // form is novalidate; surface the browser's accessible required-field messages instead of sending an empty request
     if(submitBtn){
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
@@ -36,6 +37,7 @@
       .then(function(res){ return res.json(); })
       .then(function(data){
         if(data.success){
+          if(window.prTrack) window.prTrack('generate_lead', {form: 'photography_contact'});
           form.hidden = true;
           var introEl = document.getElementById('contact-intro');
           if(introEl) introEl.hidden = true;

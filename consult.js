@@ -75,6 +75,7 @@
   });
 
   function showSuccess(){
+    if(window.prTrack) window.prTrack('generate_lead', {form: 'business_consultation'});
     form.hidden = true;
     document.getElementById('consult-intro').hidden = true;
     statusEl.textContent = "Thank you. Your request has been sent. I'll reply by email to set up your free 20-minute discovery call. If you don't hear from me soon, write to contact@polarisridgemedia.com.";
