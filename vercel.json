@@ -1,6 +1,7 @@
 {
   "redirects": [
-    { "source": "/home.html", "destination": "/", "permanent": true }
+    { "source": "/home.html", "destination": "/", "permanent": true },
+    { "source": "/business-consulting.html", "destination": "/business-consulting", "permanent": true }
   ],
   "rewrites": [
     { "source": "/", "destination": "/home.html" },
