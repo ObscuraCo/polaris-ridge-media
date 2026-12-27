@@ -63,8 +63,8 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     })
-      .then(function(res){ return res.json(); })
-      .then(function(data){ if(data.success){ showSuccess(payload.services_interested); } else { throw new Error(data.message || 'failed'); } })
+      .then(function(res){ return res.json().then(function(data){ return {ok: res.ok, data: data}; }); })
+      .then(function(r){ var data = r.data; if(r.ok && data && data.success === true){ showSuccess(payload.services_interested); } else { throw new Error((data && data.message) || 'failed'); } })
       .catch(function(){
         statusEl.textContent = "That didn't go through. Please try again, or email contact@polarisridgemedia.com.";
         statusEl.className = 'form-status form-status-error';

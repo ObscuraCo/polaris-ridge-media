@@ -34,9 +34,10 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     })
-      .then(function(res){ return res.json(); })
-      .then(function(data){
-        if(data.success){
+      .then(function(res){ return res.json().then(function(data){ return {ok: res.ok, data: data}; }); })
+      .then(function(r){
+        var data = r.data;
+        if(r.ok && data && data.success === true){
           if(window.prTrack) window.prTrack('generate_lead', {form_type: 'photography', service: payload.service || 'Not specified'});
           form.hidden = true;
           var introEl = document.getElementById('contact-intro');
