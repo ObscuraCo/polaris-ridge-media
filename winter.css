@@ -1,0 +1,19 @@
+/* Featured wedding: Kennedy & Shawn (Weddings page only). Layout from the supplied kit; type and button use the site's own styles. */
+#prm-winter{background:#111411;color:var(--ink);padding:clamp(22px,5vw,70px);--gap:clamp(10px,1.5vw,22px)}
+#prm-winter .pw-inner{max-width:1120px;margin:auto}
+#prm-winter img{display:block;width:100%;height:auto;cursor:zoom-in}
+#prm-winter .pw-intro{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:6%;padding-bottom:4vw}
+#prm-winter .eyebrow{color:#c4cfb2;margin:0}
+#prm-winter h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.2vw,90px);line-height:1.02;letter-spacing:-.045em;margin:25px 0}
+#prm-winter em{color:#bac6a9}
+#prm-winter p{max-width:425px;color:#d4d7ce;margin:18px 0}
+#prm-winter p.eyebrow{margin:0}
+#prm-winter .pw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);align-items:start}
+#prm-winter .pw-stack{display:grid;gap:var(--gap)}
+#prm-winter .pw-wide{margin:var(--gap) 0}
+#prm-winter .pw-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+#prm-winter .pw-quad{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--gap)}
+#prm-winter .pw-trio+.pw-wide,#prm-winter .pw-wide+.pw-trio{margin-top:var(--gap)}
+#prm-winter .pw-end{text-align:center;margin-top:46px}
+@media(max-width:1000px) and (min-width:701px){#prm-winter .pw-quad{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){#prm-winter .pw-intro,#prm-winter .pw-grid,#prm-winter .pw-trio,#prm-winter .pw-quad{display:grid;grid-template-columns:1fr;gap:var(--gap)}#prm-winter .pw-intro{padding:20px 0 var(--gap)}#prm-winter .pw-stack{display:contents}#prm-winter img{order:var(--i)}#prm-winter .pw-trio,#prm-winter .pw-quad{margin-top:var(--gap)}#prm-winter .pw-end{margin:25px 0}}

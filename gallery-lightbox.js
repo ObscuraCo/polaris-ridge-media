@@ -1,5 +1,5 @@
 (function () {
-  var galleryImgs = document.querySelectorAll('.gallery img, .gallery-hero img');
+  var galleryImgs = document.querySelectorAll('.gallery img, .gallery-hero img, #prm-winter img');
   if (!galleryImgs.length) return;
 
   var overlay = document.createElement('div');
@@ -14,7 +14,7 @@
   var lastFocused = null;
 
   function openLightbox(img) {
-    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.src = img.getAttribute('data-full') || img.currentSrc || img.src;
     lightboxImg.alt = img.alt || '';
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
